@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=240, height=320, user-scalable=no, initial-scale=1.0">
+    <title>Sentinel</title>
+  <script type="module" crossorigin src="./assets/main-BTpvfiSy.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-Dgtqt4Y_.css">
+</head>
+<body>
+    <div id="app">
+
+        <!-- SCREEN: Welcome / First Launch -->
+        <div id="screen-welcome" class="screen active">
+            <div class="screen-inner welcome-screen">
+                <div class="welcome-orb"></div>
+                <h1 class="welcome-title">Sentinel</h1>
+                <p class="welcome-sub">Adaptive Tactile Mood Ritual</p>
+                <p class="welcome-hint fade-in-delayed">Tap to begin</p>
+            </div>
+        </div>
+
+        <!-- SCREEN: Setup Flow -->
+        <div id="screen-setup" class="screen">
+            <div class="screen-inner setup-screen">
+                <div id="setup-step-1" class="setup-step active">
+                    <p class="setup-label">Welcome</p>
+                    <h2 class="setup-heading">Let's personalize<br>your experience</h2>
+                    <p class="setup-desc">A few quick preferences to get started.</p>
+                    <button class="btn-primary" id="setup-next-1">Continue</button>
+                </div>
+                <div id="setup-step-2" class="setup-step">
+                    <p class="setup-label">Check-in Time</p>
+                    <h2 class="setup-heading">Daily reminder</h2>
+                    <div class="time-picker">
+                        <button class="time-adj" id="hour-up">▲</button>
+                        <span id="checkin-hour" class="time-display">09</span>
+                        <button class="time-adj" id="hour-down">▼</button>
+                    </div>
+                    <div class="time-picker">
+                        <button class="time-adj" id="min-up">▲</button>
+                        <span id="checkin-min" class="time-display">00</span>
+                        <button class="time-adj" id="min-down">▼</button>
+                    </div>
+                    <button class="btn-primary" id="setup-next-2">Next</button>
+                </div>
+                <div id="setup-step-3" class="setup-step">
+                    <p class="setup-label">Assessments</p>
+                    <h2 class="setup-heading">Weekly check-ups</h2>
+                    <div class="toggle-row">
+                        <span>PHQ-9 (Mood)</span>
+                        <button class="toggle-btn active" id="toggle-phq9" data-key="phq9">ON</button>
+                    </div>
+                    <div class="toggle-row">
+                        <span>GAD-7 (Anxiety)</span>
+                        <button class="toggle-btn active" id="toggle-gad7" data-key="gad7">ON</button>
+                    </div>
+                    <button class="btn-primary" id="setup-next-3">Next</button>
+                </div>
+                <div id="setup-step-4" class="setup-step">
+                    <p class="setup-label">Accessibility</p>
+                    <h2 class="setup-heading">Display options</h2>
+                    <div class="toggle-row">
+                        <span>High contrast</span>
+                        <button class="toggle-btn" id="toggle-contrast" data-key="highContrast">OFF</button>
+                    </div>
+                    <div class="toggle-row">
+                        <span>Reduced motion</span>
+                        <button class="toggle-btn" id="toggle-motion" data-key="reducedMotion">OFF</button>
+                    </div>
+                    <button class="btn-primary" id="setup-finish">Done</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN: Home / Dashboard -->
+        <div id="screen-home" class="screen">
+            <div class="screen-inner home-screen">
+                <p class="home-greeting" id="home-greeting">Good morning</p>
+                <div class="home-mood-ring" id="home-mood-ring">
+                    <span class="mood-value" id="home-mood-value">—</span>
+                </div>
+                <p class="home-trend" id="home-trend">No data yet</p>
+                <div class="home-nav">
+                    <button class="nav-btn" id="nav-checkin">Check-in</button>
+                    <button class="nav-btn" id="nav-breathe">Breathe</button>
+                    <button class="nav-btn" id="nav-history">History</button>
+                    <button class="nav-btn" id="nav-settings">Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN: Daily Check-In -->
+        <div id="screen-checkin" class="screen">
+            <div class="screen-inner checkin-screen" id="checkin-container">
+                <p class="checkin-progress" id="checkin-progress">1 / 5</p>
+                <h2 class="checkin-question" id="checkin-question">How is your mood?</h2>
+                <div class="slider-container">
+                    <div class="slider-track">
+                        <div class="slider-fill" id="checkin-fill"></div>
+                        <div class="slider-thumb" id="checkin-thumb"></div>
+                    </div>
+                    <div class="slider-labels">
+                        <span>Low</span>
+                        <span>High</span>
+                    </div>
+                </div>
+                <p class="checkin-val" id="checkin-val">5</p>
+                <div class="checkin-nav-row">
+                    <button class="btn-secondary" id="checkin-back">Back</button>
+                    <button class="btn-primary" id="checkin-next">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN: Weekly Assessment (PHQ-9 / GAD-7) -->
+        <div id="screen-assessment" class="screen">
+            <div class="screen-inner assessment-screen" id="assessment-container">
+                <p class="assess-title" id="assess-title">PHQ-9</p>
+                <p class="assess-progress" id="assess-progress">1 / 9</p>
+                <p class="assess-question" id="assess-question"></p>
+                <div class="assess-options" id="assess-options"></div>
+                <div class="checkin-nav-row">
+                    <button class="btn-secondary" id="assess-back">Back</button>
+                    <button class="btn-primary" id="assess-next">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN: Assessment Results -->
+        <div id="screen-assess-result" class="screen">
+            <div class="screen-inner result-screen">
+                <h2 class="result-title" id="result-title">Results</h2>
+                <div class="result-score-ring" id="result-ring">
+                    <span id="result-score">0</span>
+                </div>
+                <p class="result-band" id="result-band">Minimal</p>
+                <p class="result-desc" id="result-desc"></p>
+                <button class="btn-primary" id="result-done">Done</button>
+            </div>
+        </div>
+
+        <!-- SCREEN: Safety -->
+        <div id="screen-safety" class="screen">
+            <div class="screen-inner safety-screen">
+                <h2 class="safety-title">You matter</h2>
+                <p class="safety-text">If you're in crisis, please reach out to a trusted person or a crisis support service in your area.</p>
+                <div class="safety-options">
+                    <button class="btn-safety" id="safety-breathe">Breathing exercise</button>
+                    <button class="btn-safety" id="safety-continue">Continue check-in</button>
+                    <button class="btn-safety" id="safety-home">Return home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN: Breathing Module -->
+        <div id="screen-breathe" class="screen">
+            <div class="screen-inner breathe-screen">
+                <p class="breathe-label" id="breathe-label">Breathe In</p>
+                <div class="breathe-orb-container">
+                    <div class="breathe-orb" id="breathe-orb">
+                        <div class="breathe-orb-inner" id="breathe-orb-inner"></div>
+                    </div>
+                </div>
+                <p class="breathe-timer" id="breathe-timer">4s</p>
+                <p class="breathe-cycle" id="breathe-cycle">Cycle 1 / 4</p>
+                <div class="breathe-controls">
+                    <button class="btn-secondary" id="breathe-exit">Exit</button>
+                    <button class="btn-primary" id="breathe-toggle">Start</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN: History / Trends -->
+        <div id="screen-history" class="screen">
+            <div class="screen-inner history-screen" id="history-container">
+                <h2 class="history-title">History</h2>
+                <div class="history-chart" id="history-chart"></div>
+                <div class="history-stats" id="history-stats"></div>
+                <div class="history-list" id="history-list"></div>
+                <button class="btn-secondary history-back" id="history-back">Back</button>
+            </div>
+        </div>
+
+        <!-- SCREEN: Settings -->
+        <div id="screen-settings" class="screen">
+            <div class="screen-inner settings-screen" id="settings-container">
+                <h2 class="settings-title">Settings</h2>
+                <div class="settings-list" id="settings-list"></div>
+                <button class="btn-secondary" id="settings-back">Back</button>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
